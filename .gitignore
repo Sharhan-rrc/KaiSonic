@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.runtime/
+.npm-cache/
+.electron-cache/
+.playwright-browsers/
+playwright-report/
+test-results/
+*.log
+.env*
+src-tauri/target/
+src-tauri/gen/
+
+# Local unsigned beta artifacts
+/KaiSonic-Private-Beta-*.zip
+/KaiSonic-Private-Beta-*.msi

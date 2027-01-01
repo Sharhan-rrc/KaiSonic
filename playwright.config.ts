@@ -1,0 +1,2 @@
+import { defineConfig } from '@playwright/test';
+export default defineConfig({ testDir:'./tests', use:{baseURL:'http://127.0.0.1:5173', browserName:'chromium', channel:process.env.KAISONIC_BROWSER_CHANNEL || undefined}, webServer:{command:process.env.KAISONIC_TEST_DIST?'node node_modules/vite/bin/vite.js preview --host 127.0.0.1 --port 5173 --strictPort':'npm run dev -- --port 5173 --strictPort',url:'http://127.0.0.1:5173',reuseExistingServer:!process.env.CI} });

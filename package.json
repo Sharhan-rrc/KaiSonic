@@ -1,0 +1,53 @@
+{
+  "name": "kaisonic",
+  "version": "0.3.0",
+  "private": true,
+  "description": "Ad-free, local-first desktop music player",
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc --noEmit && vite build",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:a11y": "playwright test",
+    "test:library": "npm run test:native",
+    "test:theme-players": "node scripts/test-theme-players.cjs",
+    "test:corners": "node scripts/test-compact-corners.cjs",
+    "test:compact": "node scripts/test-rust.cjs",
+    "test:desktop": "npm run desktop:build && node scripts/test-rust.cjs",
+    "desktop": "cmd /c \"Launch KaiSonic.cmd\"",
+    "desktop:build": "cmd /c \"Build KaiSonic.cmd\"",
+    "check:desktop": "node scripts/check-desktop.cjs",
+    "desktop:release": "cmd /c \"Build KaiSonic.cmd\" release",
+    "test:portable": "node scripts/test-portable.cjs",
+    "test:detect": "node scripts/test-detect.cjs",
+    "test:native": "cmd /c \"Build KaiSonic.cmd\" test",
+    "test:migration": "node scripts/test-migration.cjs",
+    "test:sync": "node scripts/test-smart-sync.cjs",
+    "test:listening": "node scripts/test-listening.cjs",
+    "test:usability": "node scripts/test-usability.cjs",
+    "test:discovery": "node scripts/test-discovery.cjs",
+    "test:providers": "node scripts/test-providers.cjs",
+    "test:formats": "node scripts/test-audio-formats.cjs",
+    "test:home-art": "node scripts/test-home-art.cjs",
+    "test:scale": "node scripts/test-scale.cjs",
+    "benchmark:detect": "node scripts/test-detect.cjs --benchmark",
+    "benchmark:playback": "node scripts/benchmark-playback.cjs native"
+  },
+  "dependencies": {
+    "lucide-react": "^0.468.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.10.2",
+    "@playwright/test": "^1.51.1",
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^4.4.1",
+    "typescript": "~5.8.3",
+    "vite": "^6.2.0",
+    "vitest": "^3.1.0"
+  }
+}
